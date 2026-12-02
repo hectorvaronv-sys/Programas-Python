@@ -1,0 +1,51 @@
+# ==================================================
+# Programa: Gestión de Reabastecimiento de Inventario
+# Problema 3 — Banco de Problemas Fase 5   - Se dispone de una matriz que contiene información de inventario, con el siguiente formato:
+# Código del artículo, Nombre del artículo, Stock actual, Stock mínimo requerido] Se requiere desarrollar una herramienta que determine qué artículos necesitan ser reabastecidos.
+# Curso: Fundamentos de Programación — Código: 213022
+# Estudiante Hector: Alexander Varon  Montoya   
+# ==================================================
+# --------------------------
+# Datos iniciales: Matriz de inventario
+# Formato por fila: [Código, Nombre, Stock actual, Stock mínimo]
+# --------------------------
+inventario = [
+    ["ART001", "Cuaderno Argollado", 15, 20],
+    ["ART002", "Lápiz ", 50, 30],
+    ["ART003", "Borrador de Nata", 8, 10],
+    ["ART004", "Regla 30cm", 25, 25],
+    ["ART005", "Resaltador", 3, 12]
+]
+# --------------------------
+# Módulo: Función para calcular cantidad a pedir
+# --------------------------
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    """
+    Determina la cantidad que se necesita reabastecer de un artículo.
+    Recibe: stock_actual y stock_minimo
+    Retorna: cantidad que se debe solicitar
+    """
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# --------------------------
+# Salida: Generación del informe
+# --------------------------
+print("=" * 50)
+print("          INFORME DE REABASTECIMIENTO")
+print("=" * 50)
+print(f"{'Artículo':<30} {'Cantidad a pedir':>15}")
+print("-" * 50)
+
+for articulo in inventario:
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+    cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+    print(f"{nombre:<30} {cantidad_pedir:>15}")
+
+print("=" * 50)
+print("        Fin del informe — Gestión de Inventario")
+print("=" * 50)
